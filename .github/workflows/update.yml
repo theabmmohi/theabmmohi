@@ -1,32 +1,42 @@
-name: Update README
+name: Update Profile
 on:
   schedule:
     - cron: "0 18 * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 26
       - name: Install dependencies
-        working-directory: assets
+        working-directory: static
         run: npm install
-      - name: Update readme
-        working-directory: assets
+      - name: Update readme and stats
+        working-directory: static
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run update
+      - name: Generate activity graph
+        uses: maurodesouza/github-readme-activity-graph-action@v1
+        with:
+          username: theabmmohi
+          options: theme=tokyo-night&hide_border=true&bg_color=0D1117&color=00FF9C&line=00FF9C&point=FFFFFF
+          output_path: static/graph.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add readme.md assets/dark.svg assets/light.svg assets/cache/commits.json
-          git diff --staged --quiet || git commit -m "chore: update stats [skip ci]"
+          git add readme.md static/dark.svg static/light.svg static/graph.svg static/cache/commits.json
+          git diff --staged --quiet || git commit -m "chore: update profile [skip ci]"
           git push

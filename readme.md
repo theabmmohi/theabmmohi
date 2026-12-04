@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/light.svg" />
-  <img alt="@theabmmohi" src="assets/dark.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="static/dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="static/light.svg" />
+  <img alt="@theabmmohi" src="static/dark.svg" />
 </picture>
 
 <div align="center">
@@ -59,6 +59,6 @@ bug_fixer   : sometimes
 <br/><br/>
 <img src="https://streak-stats.demolab.com/?user=theabmmohi&theme=aura&hide_border=false"/>
 <br/><br/>
-<img src="https://raw.githubusercontent.com/theabmmohi/theabmmohi/main/assets/graph.svg"/>
+<img src="https://raw.githubusercontent.com/theabmmohi/theabmmohi/main/static/graph.svg"/>
 
 </div>
