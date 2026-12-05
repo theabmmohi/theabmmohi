@@ -16,7 +16,7 @@
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  color-scheme: light;
+  color-scheme: light dark;
 }
 html {
   scroll-padding-top: env(safe-area-inset-top, 0px);
@@ -530,5 +530,17 @@ body {
   }
   to {
     translate: 8vw 6vh;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #fffdf5;
+    --base: #10161c;
+    --card: #1b242d;
+    --text: #f6f6ef;
+    --muted: #b7c2c9;
+  }
+  body .blob {
+    opacity: 0.42;
   }
 }
