@@ -3,5 +3,6 @@
   "compatibility_date": "2026-12-01",
 
   "name": "inbox",
-  "main": "src/index.ts"
+  "main": "src/index.ts",
+  "preview_urls": false
 }
