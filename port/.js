@@ -3,28 +3,124 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 document.addEventListener("DOMContentLoaded", function () {
   var root = document.documentElement
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-  var busy = false
-  function update() {
-    root.style.setProperty("--sy", String(window.scrollY * 1.5))
-    busy = false
-  }
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!busy) {
-        busy = true
-        requestAnimationFrame(update)
-      }
-    },
-    { passive: true }
-  )
+
+  // One animation frame loop. It only runs while something is moving, and it only writes
+  // transform/opacity on a few elements, so the browser never has to restyle the page.
+  var blobs = Array.prototype.slice.call(document.querySelectorAll(".bg .blob"))
+  var motion = [
+    { fx: 0.0011, fy: 0.0008, p: 0, ax: 0.22, ay: 0.26, k: 60 },
+    { fx: 0.0009, fy: 0.0012, p: 2, ax: 0.18, ay: 0.22, k: -60 },
+    { fx: 0.0013, fy: 0.001, p: 4, ax: 0.26, ay: 0.18, k: 60 },
+    { fx: 0.0008, fy: 0.0011, p: 1, ax: 0.2, ay: 0.24, k: -60 },
+    { fx: 0.0014, fy: 0.0009, p: 3, ax: 0.24, ay: 0.2, k: 60 }
+  ]
+  var heroEls = Array.prototype.slice.call(document.querySelectorAll(".hero .avatar, .hero .intro"))
+  var vw = window.innerWidth,
+    vh = window.innerHeight
+  var scrollY = 0,
+    lastHero = -1
+  var cx = 0,
+    cy = 0,
+    tx = 0,
+    ty = 0,
+    mx = 0,
+    my = 0,
+    tmx = 0,
+    tmy = 0
+  var raf = 0,
+    placed = false
 
   var fx = document.createElement("div")
   fx.className = "fx"
   fx.setAttribute("aria-hidden", "true")
   document.body.appendChild(fx)
+
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  var cur = null
+  if (fine) {
+    cur = document.createElement("div")
+    cur.className = "cursor"
+    fx.appendChild(cur)
+    root.classList.add("no-cursor")
+    document.addEventListener("pointerover", function (e) {
+      cur.classList.toggle("hot", !!(e.target.closest && e.target.closest("a, button")))
+    })
+    root.addEventListener("pointerleave", function () {
+      cur.classList.remove("on")
+    })
+  }
+
+  function paint() {
+    var sy = scrollY * 1.5
+    for (var i = 0; i < blobs.length; i++) {
+      var m = motion[i]
+      var x = Math.sin(sy * m.fx + m.p) * m.ax * vw + mx * m.k
+      var y = Math.cos(sy * m.fy + m.p) * m.ay * vh + my * m.k
+      blobs[i].style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)"
+    }
+    // The intro drifts up and fades only while the first screen is still visible.
+    var hy = Math.min(scrollY, 700)
+    if (hy !== lastHero) {
+      lastHero = hy
+      var s = hy * 1.5
+      var o = Math.max(0, 1 - s * 0.0013).toFixed(3)
+      var t = "translate3d(0," + (-0.2 * s).toFixed(1) + "px,0)"
+      for (var j = 0; j < heroEls.length; j++) {
+        heroEls[j].style.transform = t
+        heroEls[j].style.opacity = o
+      }
+    }
+  }
+
+  function frame() {
+    raf = 0
+    cx += (tx - cx) * 0.22
+    cy += (ty - cy) * 0.22
+    mx += (tmx - mx) * 0.06
+    my += (tmy - my) * 0.06
+    if (cur) cur.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)"
+    paint()
+    if (Math.abs(tx - cx) + Math.abs(ty - cy) + Math.abs(tmx - mx) + Math.abs(tmy - my) > 0.002) schedule()
+  }
+
+  function schedule() {
+    if (!raf) raf = requestAnimationFrame(frame)
+  }
+
+  function aim(p) {
+    tx = p.clientX
+    ty = p.clientY
+    tmx = (tx / vw - 0.5) * 2
+    tmy = (ty / vh - 0.5) * 2
+    if (!placed) {
+      cx = tx
+      cy = ty
+      placed = true
+    }
+    if (cur) cur.classList.add("on")
+    schedule()
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      scrollY = window.scrollY
+      schedule()
+    },
+    { passive: true }
+  )
+  window.addEventListener("resize", function () {
+    vw = window.innerWidth
+    vh = window.innerHeight
+    schedule()
+  })
+
+  // Particles: capped so a burst of taps or a fast mouse can never pile up dozens of layers.
   var colors = ["var(--cyan)", "var(--sky)", "var(--green)", "var(--yellow)"]
+  var active = 0
   function pip(x, y, size, drift, life) {
+    if (active >= 24) return
+    active++
     var el = document.createElement("i")
     el.className = "pip"
     el.style.width = el.style.height = size + "px"
@@ -49,6 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
       { duration: life, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" }
     ).onfinish = function () {
       el.remove()
+      active--
     }
   }
   var lx = -999,
@@ -59,83 +156,21 @@ document.addEventListener("DOMContentLoaded", function () {
     ly = y
     pip(x, y, 12, 14, 700)
   }
-  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
-  var cur = null
-  var cx = 0,
-    cy = 0,
-    tx = 0,
-    ty = 0,
-    mx = 0,
-    my = 0,
-    tmx = 0,
-    tmy = 0
-  var running = false,
-    placed = false
-  if (fine) {
-    cur = document.createElement("div")
-    cur.className = "cursor"
-    fx.appendChild(cur)
-    root.classList.add("no-cursor")
-    document.addEventListener("pointerover", function (e) {
-      cur.classList.toggle("hot", !!(e.target.closest && e.target.closest("a, button")))
-    })
-    document.documentElement.addEventListener("pointerleave", function () {
-      cur.classList.remove("on")
-    })
-  }
-  function tick() {
-    cx += (tx - cx) * 0.22
-    cy += (ty - cy) * 0.22
-    mx += (tmx - mx) * 0.06
-    my += (tmy - my) * 0.06
-    root.style.setProperty("--mx", mx.toFixed(3))
-    root.style.setProperty("--my", my.toFixed(3))
-    if (cur) cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0)"
-    if (Math.abs(tx - cx) + Math.abs(ty - cy) + Math.abs(tmx - mx) + Math.abs(tmy - my) > 0.002) {
-      requestAnimationFrame(tick)
-    } else {
-      running = false
-    }
-  }
-  function aim(p) {
-    tx = p.clientX
-    ty = p.clientY
-    tmx = (tx / window.innerWidth - 0.5) * 2
-    tmy = (ty / window.innerHeight - 0.5) * 2
-    if (!placed) {
-      cx = tx
-      cy = ty
-      placed = true
-    }
-    if (cur) cur.classList.add("on")
-    if (!running) {
-      running = true
-      requestAnimationFrame(tick)
-    }
-  }
+
   window.addEventListener(
     "pointerdown",
     function (e) {
       aim(e)
-      for (var i = 0; i < 9; i++) pip(e.clientX, e.clientY, 10 + Math.random() * 12, 80, 650)
+      for (var i = 0; i < 8; i++) pip(e.clientX, e.clientY, 10 + Math.random() * 12, 80, 650)
     },
     { passive: true }
   )
+  // Touch scrolling is left to the browser: only a mouse leaves a trail.
   window.addEventListener(
     "pointermove",
     function (e) {
       aim(e)
       if (e.pointerType === "mouse") trail(e.clientX, e.clientY)
-    },
-    { passive: true }
-  )
-  window.addEventListener(
-    "touchmove",
-    function (e) {
-      var t = e.touches[0]
-      if (!t) return
-      aim(t)
-      trail(t.clientX, t.clientY)
     },
     { passive: true }
   )
@@ -168,4 +203,7 @@ document.addEventListener("DOMContentLoaded", function () {
   els.forEach(function (el) {
     io.observe(el)
   })
+
+  scrollY = window.scrollY
+  schedule()
 })
