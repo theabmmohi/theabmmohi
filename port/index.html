@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Im ABM – Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" />
+    <link rel="stylesheet" href=".css" />
+    <script src=".js"></script>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="blob" style="--w: 62vmax; --l: -18%; --t: -14%; --c: var(--cyan); --fx: 0.0011; --fy: 0.0008; --p: 0; --ax: 22vw; --ay: 26vh"></div>
+      <div class="blob" style="--w: 48vmax; --l: 48%; --t: 6%; --c: var(--sky); --fx: 0.0009; --fy: 0.0012; --p: 2; --ax: 18vw; --ay: 22vh"></div>
+      <div class="blob" style="--w: 40vmax; --l: -6%; --t: 52%; --c: var(--green); --fx: 0.0013; --fy: 0.001; --p: 4; --ax: 26vw; --ay: 18vh"></div>
+      <div class="blob" style="--w: 52vmax; --l: 52%; --t: 58%; --c: var(--cyan); --fx: 0.0008; --fy: 0.0011; --p: 1; --ax: 20vw; --ay: 24vh"></div>
+      <div class="blob" style="--w: 30vmax; --l: 30%; --t: 30%; --c: var(--sky); --fx: 0.0014; --fy: 0.0009; --p: 3; --ax: 24vw; --ay: 20vh"></div>
+    </div>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="code" viewBox="0 -960 960 960">
+        <path d="M320-240 80-480l240-240 57 57-184 184 183 183-56 56Zm320 0-57-57 184-184-183-183 56-56 240 240-240 240Z" />
+      </symbol>
+      <symbol id="out" viewBox="0 -960 960 960">
+        <path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z" />
+      </symbol>
+    </svg>
+    <main>
+      <section class="hero" id="top">
+        <div class="avatar">
+          <img src=".png" alt="Avatar" width="360" height="360" fetchpriority="high" decoding="sync" />
+        </div>
+        <div class="intro">
+          <p class="sticker">Turning curiosity into code</p>
+          <h1>Im ABM</h1>
+          <p class="lead">I build Telegram bots, MCP servers, React components, and the odd bit of hardware. Learning every day, mostly in TypeScript.</p>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>About me</h2>
+        <div class="grid">
+          <div class="box">
+            <pre class="code">
+name        : Im ABM
+handle      : @theabmmohi
+status      : learning --mode=always
+profession  : Aspiring developer
+coffee_dep  : true
+bug_creator : true
+bug_fixer   : sometimes</pre
+            >
+          </div>
+          <div class="box sky quote">
+            <p>“A true warrior doesn’t need a sword.”</p>
+            <span>Thors, Vinland Saga</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="make">
+        <h2>What I make</h2>
+        <div class="grid">
+          <div class="box cyan">
+            <h3>Bots and Mini Apps</h3>
+            <p>Telegram bots with Mini App front ends, built end to end.</p>
+          </div>
+          <div class="box green">
+            <h3>Tools for AI and devs</h3>
+            <p>MCP servers and small utilities that remove one annoying step.</p>
+          </div>
+          <div class="box sky">
+            <h3>UI and hardware</h3>
+            <p>React components you can drag around, and ESP8266 RFID projects.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack">
+        <h2>Stack</h2>
+        <ul class="chips">
+          <li>TypeScript</li>
+          <li>JavaScript</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>React</li>
+          <li>Next.js</li>
+          <li>Vue</li>
+          <li>Node.js</li>
+          <li>Kotlin</li>
+          <li>Java</li>
+          <li>Python</li>
+          <li>C++</li>
+          <li>MCP</li>
+          <li>ESP8266</li>
+        </ul>
+      </section>
+
+      <section id="projects">
+        <h2>Shipped</h2>
+        <div class="grid">
+          <a class="box cyan" href="https://github.com/theabmmohi/yozora">
+            <div class="head">
+              <h3>Yozora</h3>
+              <svg><use href="#out" /></svg>
+            </div>
+            <p>A fluid, draggable floating tab bar for React.</p>
+            <div class="tags"><span class="badge">TypeScript</span><span class="badge hard">Complex</span></div>
+          </a>
+          <a class="box green" href="https://github.com/theabmmohi/FetchIt">
+            <div class="head">
+              <h3>FetchIt</h3>
+              <svg><use href="#out" /></svg>
+            </div>
+            <p>An MCP server that lets AI assistants make real HTTP requests.</p>
+            <div class="tags"><span class="badge">TypeScript</span><span class="badge hard">Complex</span></div>
+          </a>
+          <a class="box sky" href="https://github.com/theabmmohi/dex">
+            <div class="head">
+              <h3>dex</h3>
+              <svg><use href="#out" /></svg>
+            </div>
+            <p>Opens Samsung DeX settings directly, even when the menu hides it.</p>
+            <div class="tags"><span class="badge">Kotlin</span><span class="badge hard">Complex</span></div>
+          </a>
+          <a class="box" href="https://github.com/theabmmohi/espxrfid">
+            <div class="head">
+              <h3>espxrfid</h3>
+              <svg><use href="#out" /></svg>
+            </div>
+            <p>An ESP8266 and MFRC522 RFID project with a Vue interface.</p>
+            <div class="tags"><span class="badge">Vue</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section id="building">
+        <h2>In development</h2>
+        <div class="box cyan wide">
+          <div class="head">
+            <h3>Aoi</h3>
+            <div class="tags"><span class="badge">TypeScript</span><span class="badge dev">In development</span></div>
+          </div>
+          <p>A Telegram bot with a Dash Mini App, hosted on TGCloud.</p>
+          <ul>
+            <li>Client rebuilt from scratch in TypeScript.</li>
+            <li>Ownership transfer in Settings, confirmed by biometrics with a native fallback.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn alt" href="https://github.com/theabmmohi/aoi"
+              ><svg><use href="#out" /></svg>Open Aoi</a
+            >
+          </div>
+        </div>
+        <div class="grid">
+          <a class="box" href="https://github.com/theabmmohi/axsuz">
+            <div class="head">
+              <h3>axsuz</h3>
+              <svg><use href="#out" /></svg>
+            </div>
+            <p>A TypeScript project I’m still building.</p>
+            <div class="tags"><span class="badge">TypeScript</span><span class="badge dev">In development</span></div>
+          </a>
+          <a class="box" href="https://github.com/theabmmohi/3Game">
+            <div class="head">
+              <h3>3Game</h3>
+              <svg><use href="#out" /></svg>
+            </div>
+            <p>A TypeScript game project I’m still building.</p>
+            <div class="tags"><span class="badge">TypeScript</span><span class="badge dev">In development</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section id="activity">
+        <h2>Recent work</h2>
+        <div class="box">
+          <ul class="log">
+            <li><time>Dec 2026</time><span>3Game, in development.</span></li>
+            <li><time>Nov 2026</time><span>Aoi and axsuz in development, and the Kotlin tool dex.</span></li>
+            <li><time>Oct 2026</time><span>Yozora and its docs, FetchIt, and espxrfid.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="snippet">
+        <h2>Snippet</h2>
+        <a class="box sky" href="https://gist.github.com/theabmmohi">
+          <div class="head">
+            <h3>Next.js theme toggler</h3>
+            <svg><use href="#out" /></svg>
+          </div>
+          <p>My favourite theme toggle component, shared as a gist.</p>
+          <div class="tags"><span class="badge">theme-toggler.tsx</span></div>
+        </a>
+      </section>
+
+      <section id="contact">
+        <div class="box cyan contact">
+          <h3>Find me everywhere as @theabmmohi</h3>
+          <p>Read the code, send a message, or follow along while I learn.</p>
+          <div class="actions">
+            <a class="btn alt" href="https://github.com/theabmmohi"
+              ><svg><use href="#code" /></svg>GitHub</a
+            >
+            <a class="btn alt" href="https://theabmmohi.t.me"
+              ><svg><use href="#out" /></svg>Telegram</a
+            >
+            <a class="btn alt" href="https://instagram.com/theabmmohi"
+              ><svg><use href="#out" /></svg>Instagram</a
+            >
+            <a class="btn alt" href="https://facebook.com/theabmmohi"
+              ><svg><use href="#out" /></svg>Facebook</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Made with 🩵 by <a href="https://claude.ai">Claude</a> for
+      <a href="https://theabmmohi.t.me">@theabmmohi</a>
+    </footer>
+  </body>
+</html>
