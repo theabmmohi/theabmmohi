@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2026-12-01",
+
+  "name": "inbox",
+  "main": "src/index.ts"
+}
