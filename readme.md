@@ -28,9 +28,9 @@ bug_creator : true
 bug_fixer   : sometimes
 ```
 
-> *"Iꜰ Yᴏᴜ Wᴇʀᴇ Tᴏ Tᴜʀɴ Iɴᴛᴏ A Sɴᴀᴋᴇ Tᴏᴍᴏʀʀᴏᴡ Aɴᴅ Bᴇɢɪɴ Dᴇᴠᴏᴜʀɪɴɢ Hᴜᴍᴀɴꜱ, Aɴᴅ Fʀᴏᴍ Tʜᴇ Sᴀᴍᴇ Mᴏᴜᴛʜ Yᴏᴜ Dᴇᴠᴏᴜʀᴇᴅ Hᴜᴍᴀɴꜱ, Yᴏᴜ Cʀɪᴇᴅ Oᴜᴛ Tᴏ Mᴇ 'I Lᴏᴠᴇ Yᴏᴜ!' — Wᴏᴜʟᴅ I Sᴛɪʟʟ Bᴇ Aʙʟᴇ Tᴏ Sᴀʏ 'I Lᴏᴠᴇ Yᴏᴜ' Tʜᴇ Sᴀᴍᴇ Wᴀʏ I Dᴏ Tᴏᴅᴀʏ?"* - Gin, Bleach
+> _"Iꜰ Yᴏᴜ Wᴇʀᴇ Tᴏ Tᴜʀɴ Iɴᴛᴏ A Sɴᴀᴋᴇ Tᴏᴍᴏʀʀᴏᴡ Aɴᴅ Bᴇɢɪɴ Dᴇᴠᴏᴜʀɪɴɢ Hᴜᴍᴀɴꜱ, Aɴᴅ Fʀᴏᴍ Tʜᴇ Sᴀᴍᴇ Mᴏᴜᴛʜ Yᴏᴜ Dᴇᴠᴏᴜʀᴇᴅ Hᴜᴍᴀɴꜱ, Yᴏᴜ Cʀɪᴇᴅ Oᴜᴛ Tᴏ Mᴇ 'I Lᴏᴠᴇ Yᴏᴜ!' — Wᴏᴜʟᴅ I Sᴛɪʟʟ Bᴇ Aʙʟᴇ Tᴏ Sᴀʏ 'I Lᴏᴠᴇ Yᴏᴜ' Tʜᴇ Sᴀᴍᴇ Wᴀʏ I Dᴏ Tᴏᴅᴀʏ?"_ - Gin, Bleach
 
-> *"A Tʀᴜᴇ Wᴀʀʀɪᴏʀ Dᴏᴇꜱɴ'ᴛ Nᴇᴇᴅ A Sᴡᴏʀᴅ."* - Thors, Vinland Saga
+> _"A Tʀᴜᴇ Wᴀʀʀɪᴏʀ Dᴏᴇꜱɴ'ᴛ Nᴇᴇᴅ A Sᴡᴏʀᴅ."_ - Thors, Vinland Saga
 
 <br/>
 
