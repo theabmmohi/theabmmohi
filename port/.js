@@ -118,15 +118,15 @@ document.addEventListener("DOMContentLoaded", function () {
   // Particles: capped so a burst of taps or a fast mouse can never pile up dozens of layers.
   var colors = ["var(--cyan)", "var(--sky)", "var(--green)", "var(--yellow)"]
   var active = 0
-  function pip(x, y, size, drift, life) {
-    if (active >= 24) return
+  function pip(x, y, size, drift, life, angle, color) {
+    if (active >= 30) return
     active++
     var el = document.createElement("i")
     el.className = "pip"
     el.style.width = el.style.height = size + "px"
-    el.style.background = colors[Math.floor(Math.random() * colors.length)]
+    el.style.background = color || colors[Math.floor(Math.random() * colors.length)]
     fx.appendChild(el)
-    var a = Math.random() * Math.PI * 2
+    var a = angle === undefined ? Math.random() * Math.PI * 2 : angle
     var d = drift * (0.5 + Math.random())
     var ox = x - size / 2
     var oy = y - size / 2
@@ -157,10 +157,34 @@ document.addEventListener("DOMContentLoaded", function () {
     pip(x, y, 12, 14, 700)
   }
 
+  // The heart in the footer pops a heart-shaped ring of squares that drifts outward.
+  var heart = document.querySelector(".heart")
+  function heartBurst() {
+    var r = heart.getBoundingClientRect()
+    var hx = r.left + r.width / 2
+    var hy = r.top + r.height / 2 - 40
+    for (var i = 0; i < 16; i++) {
+      var t = (i / 16) * Math.PI * 2
+      var px = 16 * Math.pow(Math.sin(t), 3)
+      var py = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))
+      pip(hx + px * 2, hy + py * 2, 9, 34, 900, Math.atan2(py, px), i % 2 ? "var(--sky)" : "var(--cyan)")
+    }
+    heart.animate([{ transform: "scale(1)" }, { transform: "scale(1.6) rotate(-12deg)" }, { transform: "scale(1)" }], { duration: 350, easing: "ease-out" })
+  }
+  if (heart) {
+    heart.addEventListener("click", function (e) {
+      if (e.detail === 0) heartBurst()
+    })
+  }
+
   window.addEventListener(
     "pointerdown",
     function (e) {
       aim(e)
+      if (heart && e.target.closest && e.target.closest(".heart")) {
+        heartBurst()
+        return
+      }
       for (var i = 0; i < 8; i++) pip(e.clientX, e.clientY, 10 + Math.random() * 12, 80, 650)
     },
     { passive: true }

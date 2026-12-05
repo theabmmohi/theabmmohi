@@ -35,6 +35,9 @@ body {
   font-size: 1.05rem;
   line-height: 1.65;
   overflow-x: clip;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 
   & .bg {
     position: fixed;
@@ -469,6 +472,8 @@ body {
     padding: 48px 20px 32px;
     font-family: "Space Mono", monospace;
     font-size: 0.9rem;
+    display: flex;
+    justify-content: flex-end;
 
     & a {
       color: inherit;
@@ -479,7 +484,56 @@ body {
 
       &:hover {
         background: var(--cyan);
+        color: var(--on);
       }
+
+      &:focus-visible {
+        outline: 3px solid var(--sky);
+        outline-offset: 3px;
+      }
+    }
+
+    & .commit {
+      margin: 0;
+      min-width: 0;
+      max-width: 100%;
+      padding: 16px 18px;
+      border: var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    & .prompt {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 0 8px;
+      background: var(--cyan);
+      color: var(--on);
+      font-weight: 700;
+    }
+
+    & .caret {
+      display: inline-block;
+      width: 0.55em;
+      height: 1.1em;
+      margin-left: 4px;
+      vertical-align: text-bottom;
+      background: var(--text);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    & .heart {
+      display: inline-block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      line-height: inherit;
+      cursor: pointer;
 
       &:focus-visible {
         outline: 3px solid var(--sky);
@@ -489,7 +543,8 @@ body {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    & .blob {
+    & .blob,
+    & .caret {
       animation: none;
     }
   }
@@ -542,5 +597,10 @@ body {
   }
   body .blob {
     opacity: 0.42;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
