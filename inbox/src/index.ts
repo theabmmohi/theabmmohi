@@ -1,6 +1,5 @@
-import { getAllowedOrigin, json } from "./utils"
+import { getAllowedOrigin, json, verifyTurnstile } from "./utils"
 import { MessageSchema } from "./schema"
-import { success } from "zod"
 
 const MAX_BODY_CHARS = 7_500
 
@@ -41,8 +40,12 @@ export default {
     const { error: zError, data } = MessageSchema.safeParse(parsed)
     if (zError) return json({ success: false, message: "Invalid fields", error: zError.issues }, 400, origin)
     const { name, email, message, token, website } = data
-    if (website) return json({ success: false, message: "ok" }, 200, origin)
+    if (website) return json({ success: true, message: "ok" }, 200, origin)
 
-    return json({ success: false, message: "sent" }, 200, origin)
+    const hosts = origin.split(",").map(h => h.trim())
+    const ip = request.headers.get("CF-Connecting-IP")
+    if (!(await verifyTurnstile(token, env.turnstileSecret, hosts, ip))) return json({ success: false, message: "Captcha failed" }, 400, origin)
+
+    return json({ success: true, message: "sent" }, 200, origin)
   }
 } satisfies ExportedHandler<Env>

@@ -13,3 +13,22 @@ export const json = (body: unknown, status: number, origin: string | null): Resp
   }
   return new Response(JSON.stringify(body), { status, headers })
 }
+
+export const verifyTurnstile = async (token: string, secret: string, hosts: string[], ip: string | null): Promise<boolean> => {
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+      body: JSON.stringify({
+        secret: secret,
+        response: token,
+        ...(ip && { remoteip: ip })
+      }),
+      signal: AbortSignal.timeout(1000)
+    })
+    const data = (await res.json()) as { success: boolean; hostname?: string }
+    return data.success && !!data.hostname && hosts.includes(data.hostname)
+  } catch {
+    return false
+  }
+}
