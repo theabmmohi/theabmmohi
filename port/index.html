@@ -55,7 +55,8 @@ status      : learning --mode=always
 profession  : Aspiring developer
 coffee_dep  : true
 bug_creator : true
-bug_fixer   : sometimes</pre>
+bug_fixer   : sometimes</pre
+            >
           </div>
           <div class="box sky quote">
             <p>“A true warrior doesn’t need a sword.”</p>
@@ -230,7 +231,7 @@ bug_fixer   : sometimes</pre>
           <label>Email <span>only if you want a reply</span><input type="email" name="email" maxlength="120" autocomplete="off" inputmode="email" placeholder="you@example.com" /></label>
           <label>Message <textarea name="message" rows="5" maxlength="2000" required placeholder="Say what is on your mind"></textarea></label>
           <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhYCQn6ulgeAbhl" data-theme="auto" data-size="flexible" data-response-field-name="token" data-appearance="interaction-only" data-callback="onTsSuccess" data-error-callback="onTsError" data-expired-callback="onTsExpired"></div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhYCQn6ulgeAbhl" data-theme="auto" data-size="flexible" data-response-field-name="token" data-appearance="interaction-only" data-callback="onTsSu" data-error-callback="onTsEr" data-expired-callback="onTsEx"></div>
           <div class="row">
             <button class="btn" type="submit">Send it</button>
             <p class="status" role="status" aria-live="polite"></p>
@@ -242,17 +243,20 @@ bug_fixer   : sometimes</pre>
       <p class="commit"><span class="prompt">$</span> git commit -m "made with <button type="button" class="heart" aria-label="Pop a heart">🩵</button> by <a href="https://claude.ai">Claude</a> for <a href="https://theabmmohi.t.me">@theabmmohi</a>"<span class="caret" aria-hidden="true"></span></p>
     </footer>
     <script>
+      const onTsEr = code => /^(?:110600|110620|200500|300\d{3}|600\d{3})$/.test(code) && turnstile.reset()
+      const onTsEx = () => turnstile.reset()
+      const onTsSu = () => {
+        // update ui
+      }
       document.getElementById("inbox").addEventListener("submit", async event => {
         event.preventDefault()
         const resp = await fetch("https://inbox.stupids.workers.dev", {
           headers: { "Content-Type": "application/json" },
           method: "POST",
           body: JSON.stringify(Object.fromEntries(new FormData(event.target)))
+          // update ui
         })
       })
-      function onTsSuccess(token) {}
-      function onTsError(code) {}
-      function onTsExpired() {}
     </script>
   </body>
 </html>
