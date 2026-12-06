@@ -532,6 +532,10 @@ body {
       resize: vertical;
     }
 
+    & .cf-turnstile:empty {
+      display: none;
+    }
+
     & .trap {
       position: absolute;
       left: -9999px;

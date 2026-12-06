@@ -7,11 +7,13 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fffdf5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#10161c" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://challenges.cloudflare.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" />
     <link rel="stylesheet" href=".css" />
     <script src=".js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -227,6 +229,7 @@ bug_fixer   : sometimes</pre>
           <label>Email <span>only if you want a reply</span><input type="email" name="email" maxlength="120" autocomplete="off" inputmode="email" placeholder="you@example.com" /></label>
           <label>Message <textarea name="message" rows="5" maxlength="2000" required placeholder="Say what is on your mind"></textarea></label>
           <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhYCQn6ulgeAbhl" data-theme="auto" data-size="flexible" data-appearance="interaction-only" data-callback="onTsSuccess" data-error-callback="onTsError" data-expired-callback="onTsExpired"></div>
           <div class="row">
             <button class="btn" type="submit">Send it</button>
             <p class="status" role="status" aria-live="polite"></p>
@@ -237,5 +240,10 @@ bug_fixer   : sometimes</pre>
     <footer>
       <p class="commit"><span class="prompt">$</span> git commit -m "made with <button type="button" class="heart" aria-label="Pop a heart">🩵</button> by <a href="https://claude.ai">Claude</a> for <a href="https://theabmmohi.t.me">@theabmmohi</a>"<span class="caret" aria-hidden="true"></span></p>
     </footer>
+    <script>
+      function onTsSuccess(token) {}
+      function onTsError(code) {}
+      function onTsExpired() {}
+    </script>
   </body>
 </html>
