@@ -23,10 +23,8 @@ export default {
     if (request.method !== "POST") return json({ success: false, message: "Method not allowed" }, 405, origin)
     if (!origin) return json({ success: false, message: "Forbidden" }, 403, null)
     if (!request.headers.get("Content-Type")?.includes("application/json")) return json({ success: false, message: "Expected JSON" }, 415, origin)
-
     const declared = Number(request.headers.get("Content-Length") ?? 0)
     if (declared > MAX_BODY_CHARS) return json({ success: false, message: "Payload too large" }, 413, origin)
-
     const raw = await request.text()
     if (raw.length > MAX_BODY_CHARS) return json({ success: false, message: "Payload too large" }, 413, origin)
 
@@ -40,21 +38,23 @@ export default {
     const { error: zError, data } = MessageSchema.safeParse(parsed)
     if (zError) return json({ success: false, message: "Invalid fields", error: zError.issues }, 400, origin)
     const { name, email, message, token, website } = data
-    if (website) return json({ success: true, message: "ok" }, 200, origin)
 
-    const hosts = origin.split(",").map(h => new URL(h.trim()).hostname)
-    const ip = request.headers.get("CF-Connecting-IP")
-    const { success } = await env.RATE_LIMITER.limit({ key: ip ?? "unknown" })
-    if (!success) return json({ success: false, message: "Too many requests" }, 429, origin)
-    if (!(await verifyTurnstile(token, env.turnstileSecret, hosts, ip))) return json({ success: false, message: "Captcha failed" }, 400, origin)
+    if (!website) {
+      const hosts = origin.split(",").map(h => new URL(h.trim()).hostname)
+      const ip = request.headers.get("CF-Connecting-IP")
+      const { success } = await env.RATE_LIMITER.limit({ key: ip ?? "unknown" })
+      if (!success) return json({ success: false, message: "Too many requests" }, 429, origin)
+      if (!(await verifyTurnstile(token, env.turnstileSecret, hosts, ip))) return json({ success: false, message: "Captcha failed" }, 400, origin)
 
-    const text = `
+      const text = `
 <b>Name</b>: ${name.replace(/[\r\n]+/g, " ") || "Anonymous"}
-<b>Email</b>: ${email || "not provided"}
-
+<b>Email</b>: ${email || "Anonymous"}
+  
 ${message}
-`
-    if (!(await sendMessage(env.botToken, env.chatId, text))) return json({ success: false, message: "Could not deliver message" }, 502, origin)
-    return json({ success: true, message: "sent" }, 200, origin)
+  `
+      if (!(await sendMessage(env.botToken, env.chatId, text))) return json({ success: false, message: "Could not deliver message" }, 502, origin)
+    }
+
+    return json({ success: true, message: email ? "Committed. Watch your inbox, I'll write back." : "Committed to my inbox. Thanks for saying it!" }, 200, origin)
   }
 } satisfies ExportedHandler<Env>
