@@ -230,7 +230,7 @@ bug_fixer   : sometimes</pre
           <label>Email <span>only if you want a reply</span><input type="email" name="email" maxlength="120" autocomplete="off" inputmode="email" placeholder="you@example.com" /></label>
           <label>Message <textarea name="message" rows="5" maxlength="2000" required placeholder="Say what is on your mind"></textarea></label>
           <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhYCQn6ulgeAbhl" data-theme="auto" data-size="flexible" data-appearance="interaction-only" data-callback="onTsSuccess" data-error-callback="onTsError" data-expired-callback="onTsExpired"></div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhYCQn6ulgeAbhl" data-theme="auto" data-size="flexible" data-response-field-name="token" data-appearance="interaction-only" data-callback="onTsSuccess" data-error-callback="onTsError" data-expired-callback="onTsExpired"></div>
           <div class="row">
             <button class="btn" type="submit">Send it</button>
             <p class="status" role="status" aria-live="polite"></p>
@@ -247,9 +247,7 @@ bug_fixer   : sometimes</pre
         const resp = await fetch("https://inbox.stupids.workers.dev", {
           headers: { "Content-Type": "application/json" },
           method: "POST",
-          body: JSON.stringify({
-            hello: "hello"
-          })
+          body: JSON.stringify(Object.fromEntries(new FormData(event.target)))
         })
       })
       function onTsSuccess(token) {}
