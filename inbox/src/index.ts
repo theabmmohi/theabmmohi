@@ -1,7 +1,8 @@
 import { getAllowedOrigin, json, verifyTurnstile, sendMessage } from "./utils"
 import { MessageSchema } from "./schema"
 
-const MAX_BODY_CHARS = 7_500
+export const escapeHtml = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+const MAX_BODY_CHARS = 25_000
 
 export default {
   async fetch(request, env): Promise<Response> {
@@ -45,12 +46,11 @@ export default {
       const { success } = await env.RATE_LIMITER.limit({ key: ip ?? "unknown" })
       if (!success) return json({ success: false, message: "Too many requests" }, 429, origin)
       if (!(await verifyTurnstile(token, env.turnstileSecret, hosts, ip))) return json({ success: false, message: "Captcha failed" }, 400, origin)
-
       const text = `
-<b>Name</b>: ${name.replace(/[\r\n]+/g, " ") || "Anonymous"}
+<b>Name</b>: ${escapeHtml(name.replace(/[\r\n]+/g, " ")) || "Anonymous"}
 <b>Email</b>: ${email || "Anonymous"}
-  
-${message}
+
+<blockquote expandable>${escapeHtml(message)}</blockquote>
   `
       if (!(await sendMessage(env.botToken, env.chatId, text))) return json({ success: false, message: "Could not deliver message" }, 502, origin)
     }
