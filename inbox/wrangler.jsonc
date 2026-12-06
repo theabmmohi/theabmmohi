@@ -4,5 +4,16 @@
 
   "name": "inbox",
   "main": "src/index.ts",
-  "preview_urls": false
+  "preview_urls": false,
+
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "2802",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ]
 }

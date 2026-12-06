@@ -1,4 +1,4 @@
-import { getAllowedOrigin, json, verifyTurnstile } from "./utils"
+import { getAllowedOrigin, json, verifyTurnstile, sendMessage } from "./utils"
 import { MessageSchema } from "./schema"
 
 const MAX_BODY_CHARS = 7_500
@@ -42,10 +42,19 @@ export default {
     const { name, email, message, token, website } = data
     if (website) return json({ success: true, message: "ok" }, 200, origin)
 
-    const hosts = origin.split(",").map(h => h.trim())
+    const hosts = origin.split(",").map(h => new URL(h.trim()).hostname)
     const ip = request.headers.get("CF-Connecting-IP")
+    const { success } = await env.RATE_LIMITER.limit({ key: ip ?? "unknown" })
+    if (!success) return json({ success: false, message: "Too many requests" }, 429, origin)
     if (!(await verifyTurnstile(token, env.turnstileSecret, hosts, ip))) return json({ success: false, message: "Captcha failed" }, 400, origin)
 
+    const text = `
+<b>Name</b>: ${name.replace(/[\r\n]+/g, " ") || "Anonymous"}
+<b>Email</b>: ${email || "not provided"}
+
+${message}
+`
+    if (!(await sendMessage(env.botToken, env.chatId, text))) return json({ success: false, message: "Could not deliver message" }, 502, origin)
     return json({ success: true, message: "sent" }, 200, origin)
   }
 } satisfies ExportedHandler<Env>
