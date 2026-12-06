@@ -1,5 +1,6 @@
 {
   "trailingComma": "none",
+  "arrowParens": "avoid",
   "printWidth": 500,
   "semi": false
 }

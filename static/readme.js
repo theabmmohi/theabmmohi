@@ -66,7 +66,7 @@ function inferTechs(repo) {
 
 function buildBadges(techSet) {
   return [...techSet]
-    .map((tech) => {
+    .map(tech => {
       const cfg = BADGE_MAP[tech]
       if (!cfg) return null
       const label = cfg.label.replace(/ /g, "%20")
@@ -194,7 +194,7 @@ const repos = await octokit.paginate(octokit.rest.repos.listForUser, {
 })
 console.log(`📦 Found ${repos.length} repos`)
 
-const ownRepos = repos.filter((r) => !r.fork)
+const ownRepos = repos.filter(r => !r.fork)
 const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0)
 
 const techSet = new Set()
