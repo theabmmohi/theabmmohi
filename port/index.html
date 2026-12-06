@@ -55,8 +55,7 @@ status      : learning --mode=always
 profession  : Aspiring developer
 coffee_dep  : true
 bug_creator : true
-bug_fixer   : sometimes</pre
-            >
+bug_fixer   : sometimes</pre>
           </div>
           <div class="box sky quote">
             <p>“A true warrior doesn’t need a sword.”</p>
@@ -224,17 +223,22 @@ bug_fixer   : sometimes</pre
       </section>
       <section id="message">
         <h2>Say it anonymously</h2>
-        <form class="box form" id="inbox">
+        <form class="box form" id="inbox" novalidate>
           <h3>No name. No email. No problem.</h3>
           <p class="note">You can send a message without a name or email. If you expect a reply, add your email.</p>
-          <label>Name <span>optional</span><input type="text" name="name" maxlength="80" autocomplete="off" placeholder="Anyone" /></label>
-          <label>Email <span>only if you want a reply</span><input type="email" name="email" maxlength="120" autocomplete="off" inputmode="email" placeholder="you@example.com" /></label>
-          <label>Message <textarea name="message" rows="5" maxlength="2000" required placeholder="Say what is on your mind"></textarea></label>
+          <label>Name <span>optional</span><input type="text" name="name" maxlength="80" autocomplete="off" placeholder="Anyone" aria-describedby="err-name" /><small class="error" id="err-name" aria-live="polite"></small></label>
+          <label>Email <span>only if you want a reply</span><input type="email" name="email" maxlength="120" autocomplete="off" inputmode="email" placeholder="you@example.com" aria-describedby="err-email" /><small class="error" id="err-email" aria-live="polite"></small></label>
+          <label>Message <textarea name="message" rows="5" maxlength="2500" required placeholder="Say what is on your mind" aria-describedby="err-message"></textarea><small class="error" id="err-message" aria-live="polite"></small></label>
           <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhYCQn6ulgeAbhl" data-theme="auto" data-size="flexible" data-response-field-name="token" data-appearance="interaction-only" data-callback="onTsSu" data-error-callback="onTsEr" data-expired-callback="onTsEx"></div>
           <div class="row">
-            <button class="btn" type="submit">Send it</button>
-            <p class="status" role="status" aria-live="polite"></p>
+            <button class="btn send" type="submit" data-state="idle" disabled>
+              <span class="fill" aria-hidden="true"></span>
+              <span class="burst" aria-hidden="true"></span>
+              <span class="label">Send it</span>
+              <svg aria-hidden="true"><use href="#out" /></svg>
+            </button>
+            <p class="status wait" role="status" aria-live="polite">Quietly checking you’re human…</p>
           </div>
         </form>
       </section>
@@ -243,19 +247,205 @@ bug_fixer   : sometimes</pre
       <p class="commit"><span class="prompt">$</span> git commit -m "made with <button type="button" class="heart" aria-label="Pop a heart">🩵</button> by <a href="https://claude.ai">Claude</a> for <a href="https://theabmmohi.t.me">@theabmmohi</a>"<span class="caret" aria-hidden="true"></span></p>
     </footer>
     <script>
-      const onTsEr = code => /^(?:110600|110620|200500|300\d{3}|600\d{3})$/.test(code) && turnstile.reset()
-      const onTsEx = () => turnstile.reset()
-      const onTsSu = () => {
-        // update ui
+      const ENDPOINT = "https://inbox.stupids.workers.dev"
+      const form = document.getElementById("inbox")
+      const send = form.querySelector(".send")
+      const label = send.querySelector(".label")
+      const status = form.querySelector(".status")
+      const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches
+      const RETRYABLE = /^(?:110600|110620|200500|300\d{3}|600\d{3})$/
+      const EMAIL = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/
+
+      // Mirrors inbox/src/schema.ts. The server stays the authority.
+      const schema = {
+        name: { max: 80 },
+        email: { max: 120, email: true },
+        message: { min: 25, max: 2500 },
+        token: { min: 1, max: 2500 }
       }
-      document.getElementById("inbox").addEventListener("submit", async event => {
+
+      // Every word the form says lives here, in one voice.
+      const LABELS = { idle: "Send it", loading: "Sending", success: "Committed", error: "Not sent" }
+      const SAY = {
+        checking: "Quietly checking you’re human…",
+        ready: "All clear. Say what you like.",
+        sending: "Committing your message…",
+        timedOut: "That check timed out. Checking again…",
+        hiccup: "Small hiccup. Trying the check again…",
+        broken: "The human check isn’t working right now. Reload the page and try again.",
+        notDone: "The human check isn’t done yet. One moment.",
+        fix: "A few things need a look.",
+        captcha: "The human check didn’t pass. Give it another go.",
+        other: "Something went wrong on my side. Try again.",
+        codes: {
+          0: "Couldn’t reach the server. Check your connection and try again.",
+          403: "This page isn’t allowed to send messages.",
+          413: "That’s a long one. Trim it a little and try again.",
+          429: "Easy there, too many messages. Try again in a minute.",
+          502: "Couldn’t deliver it just now. Try again in a moment."
+        },
+        field: { name: "Check this name.", email: "That doesn’t look like an email.", message: "Check your message." },
+        empty: "Say something first, I’m listening.",
+        more: n => `A little more, please. ${n} more characters to go.`,
+        long: max => `Keep it under ${max.toLocaleString("en-US")} characters.`,
+        email: "That doesn’t look like an email. Leave it empty to stay anonymous."
+      }
+
+      let ready = false
+      let busy = false
+      let holding = false
+      let state = "idle"
+      let stateTimer = 0
+      let holdTimer = 0
+
+      const say = (text, kind) => {
+        status.textContent = text
+        status.className = "status " + kind
+      }
+
+      // Show a result for a while, then fall back to the resting message.
+      const hold = (text, kind, ms = 6000) => {
+        say(text, kind)
+        holding = true
+        clearTimeout(holdTimer)
+        if (ms) holdTimer = setTimeout(release, ms)
+      }
+
+      const rest = () => (ready ? say(SAY.ready, "ready") : say(SAY.checking, "wait"))
+
+      function release() {
+        holding = false
+        clearTimeout(holdTimer)
+        rest()
+      }
+
+      const setError = (key, text) => {
+        const input = form.elements.namedItem(key)
+        const out = form.querySelector("#err-" + key)
+        if (!input || !out) return text && hold(text, "err")
+        out.textContent = text
+        if (text) input.setAttribute("aria-invalid", "true")
+        else input.removeAttribute("aria-invalid")
+      }
+
+      const validate = data => {
+        const errors = {}
+        for (const [key, rule] of Object.entries(schema)) {
+          const value = (data[key] ?? "").trim()
+          if (rule.min && value.length < rule.min) errors[key] = key === "message" ? (value ? SAY.more(rule.min - value.length) : SAY.empty) : SAY.notDone
+          else if (value.length > rule.max) errors[key] = SAY.long(rule.max)
+          else if (rule.email && value && !EMAIL.test(value)) errors[key] = SAY.email
+        }
+        return errors
+      }
+
+      const sync = () => {
+        send.disabled = !ready || busy || state !== "idle"
+      }
+
+      const setState = next => {
+        state = next
+        send.dataset.state = next
+        label.textContent = LABELS[next]
+        if (motion)
+          label.animate(
+            [
+              { opacity: 0, transform: "translateY(8px)" },
+              { opacity: 1, transform: "none" }
+            ],
+            { duration: 220, easing: "ease-out" }
+          )
+        sync()
+      }
+
+      const settle = next => {
+        setState(next)
+        clearTimeout(stateTimer)
+        stateTimer = setTimeout(() => setState("idle"), 2600)
+      }
+
+      const shake = () => {
+        if (motion) send.animate([{ translate: "0" }, { translate: "-8px" }, { translate: "8px" }, { translate: "-5px" }, { translate: "5px" }, { translate: "0" }], { duration: 360 })
+      }
+
+      const fail = (code, body) => {
+        let shown = false
+        for (const issue of Array.isArray(body.error) ? body.error : []) {
+          const key = issue.path?.[0]
+          if (typeof key === "string" && SAY.field[key]) {
+            setError(key, SAY.field[key])
+            shown = true
+          }
+        }
+        if (shown) hold(SAY.fix, "err")
+        else if (body.message === "Captcha failed") hold(SAY.captcha, "err")
+        else hold(SAY.codes[code] || SAY.other, "err")
+        shake()
+        settle("error")
+      }
+
+      function onTsSu() {
+        ready = true
+        if (!holding) rest()
+        sync()
+      }
+
+      function onTsEr(code) {
+        ready = false
+        sync()
+        if (RETRYABLE.test(code)) {
+          if (!holding) say(SAY.hiccup, "wait")
+          return turnstile.reset()
+        }
+        hold(SAY.broken, "err", 0)
+      }
+
+      function onTsEx() {
+        ready = false
+        sync()
+        if (!holding) say(SAY.timedOut, "wait")
+        turnstile.reset()
+      }
+
+      form.addEventListener("input", event => {
+        if (event.target.name) setError(event.target.name, "")
+      })
+
+      form.addEventListener("submit", async event => {
         event.preventDefault()
-        const resp = await fetch("https://inbox.stupids.workers.dev", {
-          headers: { "Content-Type": "application/json" },
-          method: "POST",
-          body: JSON.stringify(Object.fromEntries(new FormData(event.target)))
-          // update ui
-        })
+        if (busy || !ready) return
+        release()
+        const data = Object.fromEntries(new FormData(form))
+        for (const key of ["name", "email", "message"]) data[key] = (data[key] ?? "").trim()
+        const errors = validate(data)
+        for (const key of Object.keys(schema)) setError(key, errors[key] ?? "")
+        const first = Object.keys(errors).find(key => form.elements.namedItem(key))
+        if (Object.keys(errors).length) {
+          if (first) hold(SAY.fix, "err")
+          shake()
+          if (first) form.elements.namedItem(first).focus()
+          return
+        }
+
+        busy = true
+        setState("loading")
+        say(SAY.sending, "wait")
+        try {
+          const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+          const body = await res.json().catch(() => ({}))
+          if (res.ok && body.success) {
+            form.reset()
+            hold(body.message || "Committed to my inbox. Thanks for saying it!", "ok")
+            settle("success")
+          } else fail(res.status, body)
+        } catch {
+          fail(0, {})
+        } finally {
+          busy = false
+          ready = false
+          window.turnstile?.reset()
+          sync()
+        }
       })
     </script>
   </body>
