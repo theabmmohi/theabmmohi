@@ -47,8 +47,8 @@ export default {
       if (!success) return json({ success: false, message: "Too many requests" }, 429, origin)
       if (!(await verifyTurnstile(token, env.turnstileSecret, hosts, ip))) return json({ success: false, message: "Captcha failed" }, 400, origin)
       const text = `
-<b>Name</b>: ${escapeHtml(name.replace(/[\r\n]+/g, " ")) || "Anonymous"}
-<b>Email</b>: ${email || "Anonymous"}
+<b>Name</b>: ${escapeHtml(name.replace(/[\r\n]+/g, " ")) || "<i>null</i>"}
+<b>Email</b>: ${email || "<i>null</i>"}
 
 <blockquote expandable>${escapeHtml(message)}</blockquote>
   `
