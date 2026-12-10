@@ -239,7 +239,7 @@ bug_fixer   : sometimes</pre
               <span class="label">Send it</span>
               <svg aria-hidden="true"><use href="#out" /></svg>
             </button>
-            <p class="status wait" role="status" aria-live="polite">Want to say something?</p>
+            <p class="status idle" role="status" aria-live="polite">Want to say something?</p>
           </div>
         </form>
       </section>
@@ -321,7 +321,11 @@ bug_fixer   : sometimes</pre
         if (ms) holdTimer = setTimeout(release, ms)
       }
 
-      const rest = () => say(ready ? SAY.ready : focused ? SAY.checking : SAY.idle, ready ? "ready" : "wait")
+      const rest = () => {
+        if (ready) say(SAY.ready, "ready")
+        else if (focused) say(SAY.checking, "wait")
+        else say(SAY.idle, "idle")
+      }
 
       const release = () => {
         holding = false

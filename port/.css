@@ -692,7 +692,8 @@ body {
       }
 
       &.wait,
-      &.ready {
+      &.ready,
+      &.idle {
         display: inline-flex;
         align-items: center;
         gap: 10px;
@@ -711,6 +712,10 @@ body {
       &.wait::before {
         background: var(--cyan);
         animation: blink 1s steps(1) infinite;
+      }
+
+      &.idle::before {
+        background: var(--sky);
       }
 
       &.ready::before {
