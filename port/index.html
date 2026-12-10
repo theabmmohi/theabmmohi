@@ -239,7 +239,7 @@ bug_fixer   : sometimes</pre
               <span class="label">Send it</span>
               <svg aria-hidden="true"><use href="#out" /></svg>
             </button>
-            <p class="status wait" role="status" aria-live="polite">Quietly checking you’re human…</p>
+            <p class="status wait" role="status" aria-live="polite">Want to say something?</p>
           </div>
         </form>
       </section>
@@ -255,9 +255,9 @@ bug_fixer   : sometimes</pre
       const status = form.querySelector(".status")
       const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches
       const RETRYABLE = /^(?:110600|110620|200500|300\d{3}|600\d{3})$/
+      const MAX_RETRIES = 3
       const EMAIL = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/
 
-      // Mirrors inbox/src/schema.ts. The server stays the authority.
       const schema = {
         name: { max: 80 },
         email: { max: 120, email: true },
@@ -265,9 +265,9 @@ bug_fixer   : sometimes</pre
         token: { min: 1, max: 2500 }
       }
 
-      // Every word the form says lives here, in one voice.
       const LABELS = { idle: "Send it", loading: "Sending", success: "Committed", error: "Not sent" }
       const SAY = {
+        idle: "Want to say something?",
         checking: "Quietly checking you’re human…",
         ready: "All clear. Say what you like.",
         tick: "One quick tick of the box and you’re in.",
@@ -297,9 +297,17 @@ bug_fixer   : sometimes</pre
       let ready = false
       let busy = false
       let holding = false
+      let focused = false
+      let retries = 0
       let state = "idle"
       let stateTimer = 0
       let holdTimer = 0
+
+      const rearm = () => {
+        if (widgetId === null) return
+        turnstile.reset(widgetId)
+        turnstile.execute(widgetId)
+      }
 
       const say = (text, kind) => {
         status.textContent = text
@@ -313,7 +321,7 @@ bug_fixer   : sometimes</pre
         if (ms) holdTimer = setTimeout(release, ms)
       }
 
-      const rest = () => (ready ? say(SAY.ready, "ready") : say(SAY.checking, "wait"))
+      const rest = () => say(ready ? SAY.ready : focused ? SAY.checking : SAY.idle, ready ? "ready" : "wait")
 
       const release = () => {
         holding = false
@@ -391,9 +399,11 @@ bug_fixer   : sometimes</pre
           "response-field-name": "token",
           sitekey: "0x4AAAAAAGpMpjT3QvhEymIF",
           appearance: "interaction-only",
+          execution: "execute",
           size: "flexible",
           theme: "auto",
           callback: () => {
+            retries = 0
             ready = true
             if (!holding) rest()
             sync()
@@ -407,9 +417,9 @@ bug_fixer   : sometimes</pre
           "error-callback": code => {
             ready = false
             sync()
-            if (RETRYABLE.test(code)) {
+            if (RETRYABLE.test(code) && retries++ < MAX_RETRIES) {
               if (!holding) say(SAY.hiccup, "wait")
-              return turnstile.reset(widgetId)
+              return rearm()
             }
             hold(SAY.broken, "err", 0)
           },
@@ -417,10 +427,21 @@ bug_fixer   : sometimes</pre
             ready = false
             sync()
             if (!holding) say(SAY.timedOut, "wait")
-            turnstile.reset(widgetId)
+            rearm()
           }
         })
+        if (focused) turnstile.execute(widgetId)
       }
+
+      form.addEventListener(
+        "focusin",
+        () => {
+          focused = true
+          if (!holding) rest()
+          if (widgetId !== null) turnstile.execute(widgetId)
+        },
+        { once: true }
+      )
 
       form.addEventListener("input", event => {
         if (event.target.name) setError(event.target.name, "")
@@ -458,7 +479,7 @@ bug_fixer   : sometimes</pre
         } finally {
           busy = false
           ready = false
-          if (widgetId !== null) turnstile.reset(widgetId)
+          rearm()
           sync()
         }
       })
