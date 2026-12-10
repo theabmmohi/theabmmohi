@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" />
     <link rel="stylesheet" href=".css" />
     <script src=".js"></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=initTurnstile" async defer></script>
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -55,7 +55,8 @@ status      : learning --mode=always
 profession  : Aspiring developer
 coffee_dep  : true
 bug_creator : true
-bug_fixer   : sometimes</pre>
+bug_fixer   : sometimes</pre
+            >
           </div>
           <div class="box sky quote">
             <p>“A true warrior doesn’t need a sword.”</p>
@@ -230,7 +231,7 @@ bug_fixer   : sometimes</pre>
           <label>Email <span>only if you want a reply</span><input type="email" name="email" maxlength="120" autocomplete="off" inputmode="email" placeholder="you@example.com" aria-describedby="err-email" /><small class="error" id="err-email" aria-live="polite"></small></label>
           <label>Message <textarea name="message" rows="5" maxlength="2500" required placeholder="Say what is on your mind" aria-describedby="err-message"></textarea><small class="error" id="err-message" aria-live="polite"></small></label>
           <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhYCQn6ulgeAbhl" data-theme="auto" data-size="flexible" data-response-field-name="token" data-appearance="interaction-only" data-callback="onTsSu" data-error-callback="onTsEr" data-expired-callback="onTsEx"></div>
+          <div id="turnstile"></div>
           <div class="row">
             <button class="btn send" type="submit" data-state="idle" disabled>
               <span class="fill" aria-hidden="true"></span>
@@ -269,6 +270,7 @@ bug_fixer   : sometimes</pre>
       const SAY = {
         checking: "Quietly checking you’re human…",
         ready: "All clear. Say what you like.",
+        tick: "One quick tick of the box and you’re in.",
         sending: "Committing your message…",
         timedOut: "That check timed out. Checking again…",
         hiccup: "Small hiccup. Trying the check again…",
@@ -291,6 +293,7 @@ bug_fixer   : sometimes</pre>
         email: "That doesn’t look like an email. Leave it empty to stay anonymous."
       }
 
+      let widgetId = null
       let ready = false
       let busy = false
       let holding = false
@@ -303,8 +306,7 @@ bug_fixer   : sometimes</pre>
         status.className = "status " + kind
       }
 
-      // Show a result for a while, then fall back to the resting message.
-      const hold = (text, kind, ms = 6000) => {
+      const hold = (text, kind, ms = 5000) => {
         say(text, kind)
         holding = true
         clearTimeout(holdTimer)
@@ -313,7 +315,7 @@ bug_fixer   : sometimes</pre>
 
       const rest = () => (ready ? say(SAY.ready, "ready") : say(SAY.checking, "wait"))
 
-      function release() {
+      const release = () => {
         holding = false
         clearTimeout(holdTimer)
         rest()
@@ -384,27 +386,40 @@ bug_fixer   : sometimes</pre>
         settle("error")
       }
 
-      function onTsSu() {
-        ready = true
-        if (!holding) rest()
-        sync()
-      }
-
-      function onTsEr(code) {
-        ready = false
-        sync()
-        if (RETRYABLE.test(code)) {
-          if (!holding) say(SAY.hiccup, "wait")
-          return turnstile.reset()
-        }
-        hold(SAY.broken, "err", 0)
-      }
-
-      function onTsEx() {
-        ready = false
-        sync()
-        if (!holding) say(SAY.timedOut, "wait")
-        turnstile.reset()
+      window.initTurnstile = () => {
+        widgetId = turnstile.render("#turnstile", {
+          "response-field-name": "token",
+          sitekey: "0x4AAAAAAGpMpjT3QvhEymIF",
+          appearance: "interaction-only",
+          size: "flexible",
+          theme: "auto",
+          callback: () => {
+            ready = true
+            if (!holding) rest()
+            sync()
+          },
+          "before-interactive-callback": () => {
+            if (!holding) say(SAY.tick, "wait")
+          },
+          "after-interactive-callback": () => {
+            if (!holding) rest()
+          },
+          "error-callback": code => {
+            ready = false
+            sync()
+            if (RETRYABLE.test(code)) {
+              if (!holding) say(SAY.hiccup, "wait")
+              return turnstile.reset(widgetId)
+            }
+            hold(SAY.broken, "err", 0)
+          },
+          "expired-callback": () => {
+            ready = false
+            sync()
+            if (!holding) say(SAY.timedOut, "wait")
+            turnstile.reset(widgetId)
+          }
+        })
       }
 
       form.addEventListener("input", event => {
@@ -443,7 +458,7 @@ bug_fixer   : sometimes</pre>
         } finally {
           busy = false
           ready = false
-          window.turnstile?.reset()
+          if (widgetId !== null) turnstile.reset(widgetId)
           sync()
         }
       })
