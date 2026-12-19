@@ -20,7 +20,7 @@ jobs:
           node-version: 26
       - name: Install dependencies
         working-directory: static
-        run: npm install
+        run: npm ci
       - name: Update readme and stats
         working-directory: static
         env:
