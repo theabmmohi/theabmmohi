@@ -1,0 +1,35 @@
+name: Update Profile
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Install dependencies
+        working-directory: assets
+        run: npm ci
+      - name: Update readme
+        working-directory: assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run update
+      - name: Commit changes
+        run: |
+          git config user.name "Im ABM"
+          git config user.email "theabmmohi@gmail.com"
+          git add readme.md
+          git diff --staged --quiet || git commit -m "Update profile [skip ci]"
+          git push
