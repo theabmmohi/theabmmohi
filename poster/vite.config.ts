@@ -4,7 +4,12 @@ import { defineConfig } from "vite-plus"
 
 export default defineConfig({
   plugins: [cloudflare()],
-  fmt: { useTabs: false, semi: false, trailingComma: "none", arrowParens: "avoid", printWidth: 320 },
+  fmt: {
+    trailingComma: "none",
+    arrowParens: "avoid",
+    printWidth: 320,
+    semi: false
+  },
   lint: {
     extends: [workersLint],
     env: workersLint.env,
@@ -13,13 +18,10 @@ export default defineConfig({
     rules: { curly: "off" },
     overrides: [
       {
-        // `import * as entrypoint` lets defineConfig infer the Worker's types.
-        // cf only reads the entrypoint's path and doesn't load the module.
         files: ["cloudflare.config.ts"],
         rules: { "import/no-namespace": "off" }
       },
       {
-        // Workers Logs captures console output from the Worker.
         files: ["src/**"],
         rules: {
           "no-console": ["error", { allow: ["log", "warn", "error"] }]

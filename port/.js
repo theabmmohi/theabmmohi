@@ -233,7 +233,7 @@ document.addEventListener("DOMContentLoaded", function () {
 })
 
 document.addEventListener("DOMContentLoaded", () => {
-  const ENDPOINT = "https://inbox.stupids.workers.dev"
+  const ENDPOINT = "https://poster.stupids.workers.dev"
   const form = document.getElementById("inbox")
   const send = form.querySelector(".send")
   const label = send.querySelector(".label")
