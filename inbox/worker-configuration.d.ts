@@ -6,7 +6,6 @@ interface __BaseEnv_Env {
 	botToken: string;
 	chatId: string;
 	turnstileSecret: string;
-	allowedOrigin: string;
 }
 declare namespace Cloudflare {
 	interface GlobalProps {
@@ -19,7 +18,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "botToken" | "chatId" | "turnstileSecret" | "allowedOrigin">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "botToken" | "chatId" | "turnstileSecret">> {}
 }
 declare module "*.txt" {
 	const value: string;
