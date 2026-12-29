@@ -1,6 +1,6 @@
 import { MessageSchema } from "./schema"
 
-const escapeHtml = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+const escapeHtml = (s: string): string => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
 const MAX_BODY_CHARS = 25_000
 const CORS = { "Access-Control-Allow-Origin": "*" }
 
@@ -12,13 +12,13 @@ const verifyTurnstile = async (token: string, secret: string, ip: string | null)
       headers: { "Content-Type": "application/json" },
       method: "POST",
       body: JSON.stringify({
-        secret: secret,
+        secret,
         response: token,
         ...(ip && { remoteip: ip })
       }),
       signal: AbortSignal.timeout(2500)
     })
-    const data = (await res.json()) as { success: boolean }
+    const data = await res.json<{ success: boolean }>()
     return data.success
   } catch {
     return false
@@ -70,11 +70,11 @@ export default {
 
     if (!website) {
       const ip = request.headers.get("CF-Connecting-IP")
-      const { success } = await env.RATE_LIMITER.limit({ key: ip ?? "unknown" })
+      const { success } = await env.limiter.limit({ key: ip ?? "unknown" })
       if (!success) return json({ success: false, message: "Too many requests" }, 429)
       if (!(await verifyTurnstile(token, env.turnstileSecret, ip))) return json({ success: false, message: "Captcha failed" }, 400)
       const text = `
-<b>Name</b>: ${escapeHtml(name.replace(/[\r\n]+/g, " ")) || "<i>null</i>"}
+<b>Name</b>: ${escapeHtml(name.replaceAll(/[\r\n]+/g, " ")) || "<i>null</i>"}
 <b>Email</b>: ${email || "<i>null</i>"}
 
 <blockquote expandable>${escapeHtml(message)}</blockquote>
