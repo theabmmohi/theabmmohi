@@ -31,5 +31,5 @@ jobs:
           git config user.name "Im ABM"
           git config user.email "theabmmohi@gmail.com"
           git add readme.md
-          git diff --staged --quiet || git commit -m "Update profile [skip ci]"
+          git diff --staged --quiet || git commit -m "Update profile"
           git push
