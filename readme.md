@@ -35,4 +35,8 @@ bug_fixer   : sometimes
 
 > _"A Tʀᴜᴇ Wᴀʀʀɪᴏʀ Dᴏᴇꜱɴ'ᴛ Nᴇᴇᴅ A Sᴡᴏʀᴅ."_ - Thors, Vinland Saga
 
+<div align="right">
+
 [![Telegram](https://img.shields.io/badge/Telegram-theabmmohi-ffffff?logo=telegram)](https://theabmmohi.t.me/)
+
+</div>
