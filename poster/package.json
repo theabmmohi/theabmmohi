@@ -1,7 +1,7 @@
 {
   "name": "poster",
-  "private": true,
   "type": "module",
+  "private": true,
   "scripts": {
     "dev": "cf dev",
     "build": "cf build",
