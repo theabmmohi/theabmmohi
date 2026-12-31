@@ -58,9 +58,10 @@ function inferTechs(repo) {
     .map(([, tech]) => tech)
 }
 
-function buildBadges(techSet) {
-  return [...techSet]
-    .map(tech => {
+function buildBadges(techs) {
+  return [...techs]
+    .sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
+    .map(([tech]) => {
       const cfg = BADGE_MAP[tech]
       if (!cfg) return null
       const label = cfg.label.replace(/ /g, "%20")
@@ -91,7 +92,8 @@ const repos = await octokit.paginate(octokit.rest.repos.listForUser, {
 })
 console.log(`📦 Found ${repos.length} repos`)
 
-const techSet = new Set()
+const techs = new Map()
+const add = (tech, bytes) => techs.set(tech, (techs.get(tech) || 0) + bytes)
 for (const repo of repos) {
   try {
     const { data: langs } = await octokit.rest.repos.listLanguages({
@@ -99,14 +101,14 @@ for (const repo of repos) {
       repo: repo.name
     })
     for (const [lang, bytes] of Object.entries(langs)) {
-      if (BADGE_MAP[lang] && bytes >= MIN_BYTES) techSet.add(lang)
+      if (BADGE_MAP[lang] && bytes >= MIN_BYTES) add(lang, bytes)
     }
   } catch {}
-  for (const t of inferTechs(repo)) techSet.add(t)
+  for (const t of inferTechs(repo)) add(t, 0)
 }
-console.log(`🛠️  Detected: ${[...techSet].join(", ")}`)
+console.log(`🛠️  Detected: ${[...techs.keys()].join(", ")}`)
 
-const badges = buildBadges(techSet)
+const badges = buildBadges(techs)
 const current = readFileSync(readme_PATH, "utf8")
 writeFileSync(readme_PATH, injectBadges(current, badges), "utf8")
 console.log("✅ readme.md updated!")
