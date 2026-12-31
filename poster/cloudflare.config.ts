@@ -4,7 +4,7 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" }
 export default defineConfig({
   worker: {
     name: "poster",
-    compatibilityDate: "2026-12-01",
+    compatibilityDate: "2027-01-01",
     previewUrls: false,
     workersDev: true,
     entrypoint,
