@@ -1,16 +1,14 @@
 import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockTitle } from "@/components/ui/code-block"
 import { Skeleton } from "@/components/ui/skeleton"
 import { FileCodeIcon } from "lucide-react"
+import { readme } from "@/lib/readme"
 import { useEffect, useState, type ReactNode } from "react"
-
-const SOURCE = "https://raw.githubusercontent.com/theabmmohi/theabmmohi/main/readme.md"
 
 export function About() {
   const [code, setCode] = useState<ReactNode[] | null>()
 
   useEffect(() => {
-    fetch(SOURCE)
-      .then(res => (res.ok ? res.text() : ""))
+    readme
       .then(text => {
         const yml = text.match(/```yml\r?\n([\s\S]*?)\r?\n```/)?.[1]
         return yml ? import("@/lib/highlighter").then(m => m.highlightCode(yml)).catch(() => yml.split("\n")) : null
