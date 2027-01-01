@@ -29,9 +29,11 @@ export function About() {
             <CodeBlockTitle>about.yml</CodeBlockTitle>
           </CodeBlockHeader>
           {code === undefined ? (
-            <div className="flex flex-col gap-3 p-3">
+            <div className="px-3 pt-2 pb-3 font-mono leading-relaxed">
               {["w-2/5", "w-4/5", "w-3/4", "w-3/5", "w-1/2", "w-1/2", "w-2/3"].map((w, i) => (
-                <Skeleton key={i} className={`h-4 ${w}`} />
+                <div key={i} className="flex h-lh items-center">
+                  <Skeleton className={`h-4 ${w}`} />
+                </div>
               ))}
             </div>
           ) : (
