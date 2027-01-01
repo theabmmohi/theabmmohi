@@ -21,8 +21,8 @@ const CodeSkeleton = () => (
   </div>
 )
 
-function GistFile({ name, url }: { name: string, url: string }) {
-  const [file, setFile] = useState<{ code: string, lines: ReactNode[] } | null>()
+function GistFile({ name, url }: { name: string; url: string }) {
+  const [file, setFile] = useState<{ code: string; lines: ReactNode[] } | null>()
   const [open, setOpen] = useState(false)
   const ext = name.split(".").pop()!.toLowerCase()
   const Icon = icons[ext as keyof typeof icons] ?? FileIcon
@@ -101,20 +101,23 @@ export function Snippet() {
             </CardContent>
           </Card>
         )}
-        {Array.isArray(list) && list.map(gist => (
-          <Card key={gist.id}>
-            <CardHeader>
-              <CardTitle>{gist.description || Object.keys(gist.files)[0]}</CardTitle>
-              <a href={gist.html_url} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
-                Gist
-                <ExternalLinkIcon />
-              </a>
-            </CardHeader>
-            <CardContent>
-              {Object.values(gist.files).map(file => <GistFile key={file.filename} name={file.filename} url={file.raw_url} />)}
-            </CardContent>
-          </Card>
-        ))}
+        {Array.isArray(list) &&
+          list.map(gist => (
+            <Card key={gist.id}>
+              <CardHeader>
+                <CardTitle>{gist.description || Object.keys(gist.files)[0]}</CardTitle>
+                <a href={gist.html_url} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
+                  Gist
+                  <ExternalLinkIcon />
+                </a>
+              </CardHeader>
+              <CardContent>
+                {Object.values(gist.files).map(file => (
+                  <GistFile key={file.filename} name={file.filename} url={file.raw_url} />
+                ))}
+              </CardContent>
+            </Card>
+          ))}
       </div>
     </section>
   )

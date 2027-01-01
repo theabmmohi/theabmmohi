@@ -29,7 +29,7 @@ function CodeBlockContent({ className, lines, ...props }: React.ComponentProps<"
   )
 }
 
-function CodeBlockCopyButton({ value, className }: { value: string, className?: string }) {
+function CodeBlockCopyButton({ value, className }: { value: string; className?: string }) {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -39,7 +39,19 @@ function CodeBlockCopyButton({ value, className }: { value: string, className?: 
   }, [copied])
 
   return (
-    <Button data-slot="code-block-copy-button" variant="ghost" size="icon-xs" aria-label={copied ? "Copied" : "Copy"} className={className} onClick={() => navigator.clipboard.writeText(value).then(() => setCopied(true)).catch(() => {})}>
+    <Button
+      data-slot="code-block-copy-button"
+      variant="ghost"
+      size="icon-xs"
+      aria-label={copied ? "Copied" : "Copy"}
+      className={className}
+      onClick={() =>
+        navigator.clipboard
+          .writeText(value)
+          .then(() => setCopied(true))
+          .catch(() => {})
+      }
+    >
       {copied ? <CheckIcon /> : <CopyIcon />}
     </Button>
   )
