@@ -1,15 +1,9 @@
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Button } from "@/components/ui/button"
-import { useEffect } from "react"
-import { toast } from "sonner"
 import { Drawer } from "vaul"
 
 export function Poster() {
   const isMobile = useIsMobile()
-
-  useEffect(() => {
-    toast.success("Effect :)")
-  }, [])
 
   return (
     <Drawer.Root direction={isMobile ? "bottom" : "right"}>

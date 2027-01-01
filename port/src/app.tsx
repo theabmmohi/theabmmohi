@@ -6,8 +6,8 @@ import { About } from "@/components/sections/about"
 import { Stack } from "@/components/sections/stack"
 import { Hero } from "@/components/sections/hero"
 import { Make } from "@/components/sections/make"
+import { Toaster } from "@/components/ui/sonner"
 import { useTheme } from "next-themes"
-import { Toaster } from "sonner"
 
 export function App() {
   const { resolvedTheme } = useTheme()
@@ -16,7 +16,7 @@ export function App() {
     <>
       <header></header>
       <main>
-        <div className="fixed right-0 bg-background/25 backdrop-blur-[1px] rounded-full m-2.5">
+        <div className="fixed bottom-0 right-0 bg-background/25 backdrop-blur-[1px] rounded-full m-2.5">
           <ThemeToggler />
         </div>
         <Hero />
@@ -28,7 +28,7 @@ export function App() {
         <Poster />
       </main>
       <footer></footer>
-      <Toaster theme={resolvedTheme as undefined} />
+      <Toaster theme={resolvedTheme as undefined} position="top-center" swipeDirections={["left", "right", "top"]} className="select-none" />
     </>
   )
 }
