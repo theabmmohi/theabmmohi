@@ -24,7 +24,7 @@ export function App() {
         <Poster />
       </main>
       <Footer />
-      <Toaster theme={resolvedTheme as undefined} position="top-center" swipeDirections={["left", "right", "top"]} className="select-none" />
+      <Toaster theme={resolvedTheme as undefined} position="top-center" swipeDirections={["left", "right", "top"]} className="pointer-events-auto select-none" />
     </>
   )
 }
