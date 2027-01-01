@@ -27,7 +27,7 @@ export function ThemeToggler({ className }: React.ComponentProps<typeof Button>)
   }
 
   return (
-    <Button variant="outline" size="icon" className={cn("size-10 overflow-hidden rounded-full", className)} onClick={switchTheme}>
+    <Button variant="outline" size="icon" className={cn("size-10 overflow-hidden rounded-full bg-background/25 backdrop-blur-xs dark:bg-background/25", className)} onClick={switchTheme}>
       <span className="relative size-5">
         {order.map((key, i) => {
           const d = (i - cur + 3) % 3

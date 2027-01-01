@@ -1,6 +1,7 @@
 import { ThemeToggler } from "@/components/theme-toggler"
 import { Snippet } from "@/components/sections/snippet"
 import { Social } from "@/components/sections/social"
+import { Footer } from "@/components/sections/footer"
 import { Poster } from "@/components/sections/poster"
 import { About } from "@/components/sections/about"
 import { Stack } from "@/components/sections/stack"
@@ -15,7 +16,7 @@ export function App() {
     <>
       <header></header>
       <main className="mx-auto flex w-full max-w-4xl flex-col gap-32 px-5 py-6">
-        <div className="fixed bottom-5 right-5 z-50 bg-background/25 backdrop-blur-[1px] rounded-full touch-none">
+        <div className="fixed right-5 z-50 rounded-full touch-none">
           <ThemeToggler />
         </div>
         <Hero />
@@ -25,7 +26,7 @@ export function App() {
         <Social />
         <Poster />
       </main>
-      <footer></footer>
+      <Footer />
       <Toaster theme={resolvedTheme as undefined} position="top-center" swipeDirections={["left", "right", "top"]} className="select-none" />
     </>
   )
