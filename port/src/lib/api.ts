@@ -1,3 +1,5 @@
+import { posterUrl } from "@/lib/creds"
+
 export type Gist = { id: string; description: string | null; html_url: string; files: Record<string, { filename: string; raw_url: string }> }
 
 const get = <T>(url: string, parse: (res: Response) => Promise<T>) =>
@@ -16,3 +18,10 @@ export const gists = fetch("https://api.github.com/users/theabmmohi/gists")
     return limited ? Number(res.headers.get("x-ratelimit-reset")) : null
   })
   .catch(() => null)
+
+export type Message = { name: string; email: string; message: string; website: string }
+
+export const sendMessage = (body: Message & { token: string }) =>
+  fetch(posterUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(res => res.json() as Promise<{ success: boolean; message: string }>)
+    .catch(() => ({ success: false, message: "Couldn't reach my inbox, try again" }))
