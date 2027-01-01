@@ -14,7 +14,7 @@ export function App() {
   return (
     <>
       <header></header>
-      <main>
+      <main className="mx-auto flex w-full max-w-4xl flex-col gap-32 px-5 py-6">
         <div className="fixed bottom-5 right-5 z-50 bg-background/25 backdrop-blur-[1px] rounded-full touch-none">
           <ThemeToggler />
         </div>

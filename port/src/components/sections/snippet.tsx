@@ -10,7 +10,7 @@ import { cn } from "cn"
 const icons = { tsx: FileCodeIcon, ts: FileCodeIcon, jsx: FileCodeIcon, js: FileCodeIcon, py: FileCodeIcon, css: FileCodeIcon, html: FileCodeIcon, json: FileJsonIcon, sh: FileTerminalIcon, md: FileTextIcon, txt: FileTextIcon, yml: FileTextIcon }
 
 const CodeSkeleton = () => (
-  <div className="px-3 pt-2 pb-3 font-mono leading-relaxed">
+  <div className="flex flex-col gap-2 px-3 pt-2 pb-3 font-mono leading-relaxed">
     <div className="h-[10lh]">
       {["w-1/4", "w-0", "w-4/5", "w-3/4", "w-4/5", "w-2/3", "w-3/5", "w-1/2", "w-2/5", "w-0"].map((w, i) => (
         <div key={i} className="flex h-lh items-center">
@@ -18,7 +18,7 @@ const CodeSkeleton = () => (
         </div>
       ))}
     </div>
-    <Skeleton className="mx-auto mt-2 h-6 w-24" />
+    <Skeleton className="h-6 w-24 self-center" />
   </div>
 )
 
@@ -43,8 +43,8 @@ function GistFile({ name, url }: { name: string; url: string }) {
     <CodeBlock>
       <CodeBlockHeader>
         <Icon className="size-4 shrink-0" />
-        <CodeBlockTitle>{name}</CodeBlockTitle>
-        {file && <CodeBlockCopyButton value={file.code} className="ms-auto" />}
+        <CodeBlockTitle className="flex-1">{name}</CodeBlockTitle>
+        {file && <CodeBlockCopyButton value={file.code} />}
       </CodeBlockHeader>
       {file === undefined ? <CodeSkeleton /> : <CodeBlockContent lines={file?.lines ?? ["Couldn't load this file"]} className={file && file.lines.length > 10 && !open ? "max-h-[calc(10lh+0.5rem)] scroll-fade-y overflow-y-hidden pb-0" : undefined} />}
       {file && file.lines.length > 10 && (
@@ -67,8 +67,8 @@ export function Snippet() {
   }, [])
 
   return (
-    <section id="snippet" className="mx-auto max-w-4xl px-5 py-16">
-      <h2 className="mb-6 font-heading text-3xl font-bold tracking-tight">Snippets</h2>
+    <section id="snippet" className="flex flex-col gap-6">
+      <h2 className="font-heading text-3xl font-bold tracking-tight">Snippets</h2>
       <div className="grid gap-4">
         {list === undefined && (
           <Card>

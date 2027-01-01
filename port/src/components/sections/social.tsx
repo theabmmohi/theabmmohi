@@ -12,7 +12,7 @@ const links = [
 
 export function Social() {
   return (
-    <section id="contact" className="mx-auto max-w-4xl px-5 py-16">
+    <section id="contact">
       <Card className="py-8 text-center">
         <CardContent className="items-center">
           <h2 className="font-heading text-2xl font-bold tracking-tight">Find me everywhere as @theabmmohi</h2>

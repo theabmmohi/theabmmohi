@@ -18,8 +18,8 @@ export function About() {
   }, [])
 
   return (
-    <section id="about" className="mx-auto max-w-4xl px-5 py-16">
-      <h2 className="mb-6 font-heading text-3xl font-bold tracking-tight">About me</h2>
+    <section id="about" className="flex flex-col gap-6">
+      <h2 className="font-heading text-3xl font-bold tracking-tight">About me</h2>
       <div className="grid gap-4 md:grid-cols-2">
         <CodeBlock>
           <CodeBlockHeader>

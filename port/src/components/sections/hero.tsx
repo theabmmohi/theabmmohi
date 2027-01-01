@@ -1,6 +1,6 @@
 export function Hero() {
   return (
-    <section className="mx-auto flex min-h-svh max-w-4xl flex-col items-center justify-center gap-10 px-5 py-6 text-center md:flex-row md:text-left">
+    <section className="flex min-h-[calc(100svh-3rem)] flex-col items-center justify-center gap-10 text-center md:flex-row md:text-left">
       <img src="https://github.com/theabmmohi.png" alt="Avatar" width={360} height={360} fetchPriority="high" className="size-56 shrink-0 rounded-4xl border shadow-lg" />
       <div className="flex flex-col items-center gap-4 md:items-start">
         <p className="rounded-full border bg-secondary px-3 py-1 font-heading text-xs text-secondary-foreground">Turning curiosity into code</p>

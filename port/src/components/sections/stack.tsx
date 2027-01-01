@@ -13,8 +13,8 @@ export function Stack() {
   }, [])
 
   return (
-    <section id="stack" className="mx-auto max-w-4xl px-5 py-16">
-      <h2 className="mb-6 font-heading text-3xl font-bold tracking-tight">Stack</h2>
+    <section id="stack" className="flex flex-col gap-6">
+      <h2 className="font-heading text-3xl font-bold tracking-tight">Stack</h2>
       <div className="flex flex-wrap gap-2">
         {badges?.map(([src, alt]) => (
           <picture key={alt}>
