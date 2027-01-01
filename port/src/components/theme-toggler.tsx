@@ -18,7 +18,7 @@ export function ThemeToggler({ className }: React.ComponentProps<typeof Button>)
 
   const cur = order.indexOf(order.find(t => t === theme) ?? "system")
   useEffect(() => (() => setMounted(true))(), [])
-  if (!mounted) return <Skeleton className={cn("size-8 rounded-full", className)} />
+  if (!mounted) return <Skeleton className={cn("size-10 rounded-full", className)} />
 
   const switchTheme = () => {
     const next = order[(cur + 1) % order.length]
@@ -27,8 +27,8 @@ export function ThemeToggler({ className }: React.ComponentProps<typeof Button>)
   }
 
   return (
-    <Button variant="outline" size="icon" className={cn("overflow-hidden rounded-full", className)} onClick={switchTheme}>
-      <span className="relative size-4">
+    <Button variant="outline" size="icon" className={cn("size-10 overflow-hidden rounded-full", className)} onClick={switchTheme}>
+      <span className="relative size-5">
         {order.map((key, i) => {
           const d = (i - cur + 3) % 3
           const Icon = icons[key]

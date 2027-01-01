@@ -16,7 +16,7 @@ export function App() {
     <>
       <header></header>
       <main>
-        <div className="fixed bottom-0 right-0 bg-background/25 backdrop-blur-[1px] rounded-full m-2.5">
+        <div className="fixed bottom-0 right-0 bg-background/25 backdrop-blur-[1px] rounded-full m-5">
           <ThemeToggler />
         </div>
         <Hero />

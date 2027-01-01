@@ -1,13 +1,11 @@
 export function Hero() {
   return (
-    <section>
-      <div>
-        <img src="https://github.com/theabmmohi.png" alt="" />
-      </div>
-      <div>
-        <p>Turning curiosity into code</p>
-        <h1>Im ABM</h1>
-        <p>I build Telegram bots, MCP servers, React components, and the odd bit of hardware. Learning every day, mostly in TypeScript.</p>
+    <section className="mx-auto flex min-h-svh max-w-4xl flex-col items-center justify-center gap-10 px-5 py-6 text-center md:flex-row md:text-left">
+      <img src="https://github.com/theabmmohi.png" alt="Avatar" width={360} height={360} fetchPriority="high" className="size-56 shrink-0 rounded-4xl border shadow-lg" />
+      <div className="flex flex-col items-center gap-4 md:items-start">
+        <p className="rounded-full border bg-secondary px-3 py-1 font-heading text-xs text-secondary-foreground">Turning curiosity into code</p>
+        <h1 className="font-heading text-6xl font-bold tracking-tighter sm:text-8xl">Im ABM</h1>
+        <p className="max-w-[40ch] text-lg text-muted-foreground sm:text-xl">I build Telegram bots, MCP servers, React components, and the odd bit of hardware. Learning every day, mostly in TypeScript.</p>
       </div>
     </section>
   )
