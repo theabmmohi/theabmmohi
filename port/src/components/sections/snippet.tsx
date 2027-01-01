@@ -67,9 +67,9 @@ export function Snippet() {
   }, [])
 
   return (
-    <section id="snippet" className="flex flex-col gap-6">
+    <section id="snippet" className="flex flex-col gap-5">
       <h2 className="font-heading text-3xl font-bold tracking-tight">Snippets</h2>
-      <div className="grid gap-4">
+      <div className="grid gap-5">
         {list === undefined && (
           <Card>
             <CardHeader>

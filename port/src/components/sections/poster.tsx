@@ -7,7 +7,7 @@ export function Poster() {
 
   return (
     <Drawer.Root direction={isMobile ? "bottom" : "right"}>
-      <Button variant="outline" className="fixed right-5 bottom-5 z-50 bg-background/25 backdrop-blur-xs dark:bg-background/25" render={<Drawer.Trigger />}>
+      <Button variant="outline" className="fixed right-5 bottom-5 z-50 h-10 bg-background/25 backdrop-blur-xs dark:bg-background/25" render={<Drawer.Trigger />}>
         Say it anonymously
       </Button>
       <Drawer.Portal>

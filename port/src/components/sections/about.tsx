@@ -18,9 +18,9 @@ export function About() {
   }, [])
 
   return (
-    <section id="about" className="flex flex-col gap-6">
+    <section id="about" className="flex flex-col gap-5">
       <h2 className="font-heading text-3xl font-bold tracking-tight">About me</h2>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         <CodeBlock>
           <CodeBlockHeader>
             <FileCodeIcon className="size-4" />
@@ -38,7 +38,7 @@ export function About() {
             <CodeBlockContent lines={code ?? ["Couldn't load from GitHub"]} />
           )}
         </CodeBlock>
-        <figure className="flex flex-col justify-center gap-2 rounded-lg border bg-secondary p-6 text-secondary-foreground">
+        <figure className="flex flex-col justify-center gap-2.5 rounded-lg border bg-secondary p-5 text-secondary-foreground">
           <blockquote className="text-2xl font-semibold">“A true warrior doesn’t need a sword.”</blockquote>
           <figcaption className="text-sm text-muted-foreground">Thors, Vinland Saga</figcaption>
         </figure>

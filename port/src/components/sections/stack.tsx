@@ -13,14 +13,14 @@ export function Stack() {
   }, [])
 
   return (
-    <section id="stack" className="flex flex-col gap-6">
+    <section id="stack" className="flex flex-col gap-5">
       <h2 className="font-heading text-3xl font-bold tracking-tight">Stack</h2>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2.5">
         {badges?.map(([src, alt]) => (
           <picture key={alt}>
             <img src={src} alt={alt} className="h-7" />
           </picture>
-        )) ?? ["w-28", "w-28", "w-20", "w-20", "w-16", "w-16", "w-18", "w-22", "w-22", "w-20"].map((w, i) => <Skeleton key={i} className={`h-7 rounded-none ${w}`} />)}
+        )) ?? ["w-28", "w-28", "w-20", "w-20", "w-16"].map((w, i) => <Skeleton key={i} className={`h-7 rounded-none ${w}`} />)}
         {badges?.length === 0 && <p className="text-muted-foreground">Couldn't load from GitHub</p>}
       </div>
     </section>
