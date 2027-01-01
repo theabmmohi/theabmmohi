@@ -1,3 +1,6 @@
+import { Button } from "@/components/ui/button"
+import { CheckIcon, CopyIcon } from "lucide-react"
+import { useEffect, useState } from "react"
 import { cn } from "cn"
 
 function CodeBlock({ className, ...props }: React.ComponentProps<"div">) {
@@ -26,4 +29,24 @@ function CodeBlockContent({ className, lines, ...props }: React.ComponentProps<"
   )
 }
 
-export { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent }
+function CodeBlockCopyButton({ value, className }: { value: string, className?: string }) {
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return
+    const timeout = setTimeout(() => setCopied(false), 2000)
+    return () => clearTimeout(timeout)
+  }, [copied])
+
+  return (
+    <Button data-slot="code-block-copy-button" variant="ghost" size="icon-xs" aria-label={copied ? "Copied" : "Copy"} className={className} onClick={() => navigator.clipboard.writeText(value).then(() => setCopied(true)).catch(() => {})}>
+      {copied ? <CheckIcon /> : <CopyIcon />}
+    </Button>
+  )
+}
+
+function CodeBlockFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="code-block-footer" className={cn("flex min-w-0 shrink-0 items-center gap-2 px-3 pb-3 text-muted-foreground", className)} {...props} />
+}
+
+export { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockCopyButton, CodeBlockFooter }

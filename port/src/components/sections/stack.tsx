@@ -1,5 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton"
-import { readme } from "@/lib/readme"
+import { readme } from "@/lib/api"
 import { useEffect, useState } from "react"
 
 export function Stack() {

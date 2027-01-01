@@ -1,7 +1,7 @@
 import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockTitle } from "@/components/ui/code-block"
 import { Skeleton } from "@/components/ui/skeleton"
 import { FileCodeIcon } from "lucide-react"
-import { readme } from "@/lib/readme"
+import { readme } from "@/lib/api"
 import { useEffect, useState, type ReactNode } from "react"
 
 export function About() {
