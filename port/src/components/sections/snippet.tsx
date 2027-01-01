@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { ChevronDownIcon, ClockAlertIcon, ExternalLinkIcon, FileCodeIcon, FileIcon, FileJsonIcon, FileTerminalIcon, FileTextIcon } from "lucide-react"
 import { getText, gists, type Gist } from "@/lib/api"
 import { useEffect, useState, type ReactNode } from "react"
+import { cn } from "cn"
 
 const icons = { tsx: FileCodeIcon, ts: FileCodeIcon, jsx: FileCodeIcon, js: FileCodeIcon, py: FileCodeIcon, css: FileCodeIcon, html: FileCodeIcon, json: FileJsonIcon, sh: FileTerminalIcon, md: FileTextIcon, txt: FileTextIcon, yml: FileTextIcon }
 
@@ -94,7 +95,7 @@ export function Snippet() {
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">Too many requests from your network. {list ? `Try again after ${new Date(list * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.` : "Try again later."}</p>
-              <a href="https://gist.github.com/theabmmohi" target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "sm", className: "self-start" })}>
+              <a href="https://gist.github.com/theabmmohi" target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "sm", className: "self-start" }))}>
                 View gists on GitHub
                 <ExternalLinkIcon />
               </a>
@@ -106,7 +107,7 @@ export function Snippet() {
             <Card key={gist.id}>
               <CardHeader>
                 <CardTitle>{gist.description || Object.keys(gist.files)[0]}</CardTitle>
-                <a href={gist.html_url} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
+                <a href={gist.html_url} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
                   Gist
                   <ExternalLinkIcon />
                 </a>

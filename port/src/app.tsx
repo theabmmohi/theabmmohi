@@ -5,7 +5,6 @@ import { Poster } from "@/components/sections/poster"
 import { About } from "@/components/sections/about"
 import { Stack } from "@/components/sections/stack"
 import { Hero } from "@/components/sections/hero"
-import { Make } from "@/components/sections/make"
 import { Toaster } from "@/components/ui/sonner"
 import { useTheme } from "next-themes"
 
@@ -21,7 +20,6 @@ export function App() {
         </div>
         <Hero />
         <About />
-        <Make />
         <Stack />
         <Snippet />
         <Social />
