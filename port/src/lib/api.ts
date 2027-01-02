@@ -21,7 +21,21 @@ export const gists = fetch("https://api.github.com/users/theabmmohi/gists")
 
 export type Message = { name: string; email: string; message: string; website: string }
 
-export const sendMessage = (body: Message & { token: string }) =>
-  fetch(posterUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-    .then(res => res.json() as Promise<{ success: boolean; message: string }>)
-    .catch(() => ({ success: false, message: "Couldn't reach my inbox, try again" }))
+const failures: Record<string, string> = {
+  name: "Check this name.",
+  email: "That doesn’t look like an email.",
+  message: "Check your message.",
+  "Captcha failed": "The human check didn’t pass. Give it another go.",
+  403: "This page isn’t allowed to send messages.",
+  413: "That’s a long one. Trim it a little and try again.",
+  429: "Easy there, too many messages. Try again in a minute.",
+  502: "Couldn’t deliver it just now. Try again in a moment."
+}
+
+export const sendMessage = async (body: Message & { token: string }) => {
+  const res = await fetch(posterUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null)
+  if (!res) throw "Couldn’t reach the server. Check your connection and try again."
+  const data: { success?: boolean; message?: string; error?: { path?: string[] }[] } = await res.json().catch(() => ({}))
+  if (res.ok && data.success) return data.message || "Committed to my inbox. Thanks for saying it!"
+  throw failures[data.error?.[0]?.path?.[0] ?? ""] ?? failures[data.message ?? ""] ?? failures[res.status] ?? "Something went wrong on my side. Try again."
+}
