@@ -68,7 +68,7 @@ export function Poster() {
         toast.promise(check.current.promise, { id: "check", loading: "Quietly checking you’re human…", success: "All clear. Say what you like.", error: broken })
       }}
     >
-      <Button variant="outline" className="fixed right-5 bottom-5 z-50 h-10 bg-background/25 font-bold text-cyan-500 backdrop-blur-xs hover:text-cyan-500 aria-expanded:text-cyan-500 dark:bg-background/25" render={<Drawer.Trigger />}>
+      <Button variant="outline" className="fixed top-5 right-5 z-50 h-10 bg-background/25 font-bold text-cyan-500 backdrop-blur-xs hover:text-cyan-500 aria-expanded:text-cyan-500 dark:bg-background/25" render={<Drawer.Trigger />}>
         Say it anonymously!
       </Button>
       <Drawer.Portal forceMount={mounted || undefined}>

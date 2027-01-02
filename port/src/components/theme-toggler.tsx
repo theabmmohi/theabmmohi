@@ -11,7 +11,7 @@ import { cn } from "cn"
 const icons = { light: Sun, dark: Moon, system: Contrast }
 const order = ["light", "dark", "system"] as const
 const y = [0, -200, 200]
-const float = "fixed top-5 right-5 z-50 touch-none"
+const float = "fixed right-5 bottom-5 z-50 touch-none"
 
 export function ThemeToggler({ className }: React.ComponentProps<typeof Button>) {
   const [mounted, setMounted] = useState(false)
