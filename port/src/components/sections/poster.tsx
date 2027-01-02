@@ -6,7 +6,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { sendMessage, type Message } from "@/lib/api"
-import { ArrowUpRightIcon, SendIcon } from "lucide-react"
+import { SendIcon } from "lucide-react"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { turnstileSiteKey } from "@/lib/creds"
 import { useTheme } from "next-themes"
@@ -37,14 +37,13 @@ export function Poster() {
   const invalid = (fields: FieldErrors<Message>) => Object.values(fields).forEach(field => toast.error(field.message))
 
   return (
-    <Drawer.Root direction={isMobile ? "bottom" : "right"} onOpenChange={() => setToken("")}>
-      <Button variant="outline" className="fixed right-5 bottom-5 z-50 h-10 bg-background/25 backdrop-blur-xs dark:bg-background/25" render={<Drawer.Trigger />}>
+    <Drawer.Root direction={isMobile ? "bottom" : "right"} repositionInputs={false} onOpenChange={() => setToken("")}>
+      <Button variant="outline" className="fixed right-5 bottom-5 z-50 h-10 bg-background/25 text-cyan-500 backdrop-blur-xs hover:text-cyan-500 aria-expanded:text-cyan-500 dark:bg-background/25" render={<Drawer.Trigger />}>
         Say it anonymously
-        <ArrowUpRightIcon className="text-cyan-500" />
       </Button>
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 z-50 bg-background/25 backdrop-blur-[2px]" />
-        <Drawer.Content onPointerDownOutside={e => (e.target as Element).closest("[data-sonner-toaster]") && e.preventDefault()} className="fixed z-50 bottom-0 left-0 right-0 m-auto flex h-fit max-h-[90svh] w-full max-w-sm flex-col gap-1 rounded-t-4xl bg-secondary p-2.5 sm:inset-y-0 sm:left-auto sm:right-0 sm:m-0 sm:h-full sm:max-h-none sm:rounded-l-4xl sm:rounded-tr-none">
+        <Drawer.Content onPointerDownOutside={e => (e.target as Element).closest("[data-sonner-toaster]") && e.preventDefault()} className="fixed z-50 bottom-0 left-0 right-0 m-auto flex h-fit max-h-[90%] w-full max-w-sm flex-col gap-1 rounded-t-4xl bg-secondary p-2.5 sm:inset-y-0 sm:left-auto sm:right-0 sm:m-0 sm:h-full sm:max-h-none sm:rounded-l-4xl sm:rounded-tr-none">
           {isMobile && <Drawer.Handle />}
           <div className="flex flex-col gap-5 overflow-y-auto p-2.5">
             <div className="flex flex-col gap-1">
