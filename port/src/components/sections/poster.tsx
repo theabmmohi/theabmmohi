@@ -58,7 +58,7 @@ export function Poster() {
   const invalid = (fields: FieldErrors<Message>) => {
     const [first, ...rest] = Object.keys(fields) as (keyof Message)[]
     clearErrors(rest)
-    toast.error(fields[first]?.message)
+    toast.info(fields[first]?.message)
   }
 
   return (
