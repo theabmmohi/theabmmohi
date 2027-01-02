@@ -1,16 +1,11 @@
 import { Button } from "@/components/ui/button"
-import { useEffect, useState } from "react"
+import { setStyle, useStyle } from "@/lib/style"
 import { toast } from "sonner"
 
 const styles = { shadcn: "S", neubrutalism: "N" }
 
 export function StyleToggler() {
-  const [style, setStyle] = useState<keyof typeof styles>(() => (localStorage.getItem("style") === "neubrutalism" ? "neubrutalism" : "shadcn"))
-
-  useEffect(() => {
-    document.documentElement.dataset.style = style
-    localStorage.setItem("style", style)
-  }, [style])
+  const style = useStyle()
 
   const switchStyle = () => {
     const next = style === "shadcn" ? "neubrutalism" : "shadcn"

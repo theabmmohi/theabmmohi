@@ -38,7 +38,7 @@ export function About() {
             <CodeBlockContent lines={code ?? ["Couldn't load from GitHub"]} />
           )}
         </CodeBlock>
-        <figure className="flex flex-col justify-center gap-2.5 rounded-lg border bg-secondary p-5 text-secondary-foreground">
+        <figure className="quote flex flex-col justify-center gap-2.5 rounded-lg border bg-secondary p-5 text-secondary-foreground">
           <blockquote className="text-2xl font-semibold">“A true warrior doesn’t need a sword.”</blockquote>
           <figcaption className="text-sm text-muted-foreground">Thors, Vinland Saga</figcaption>
         </figure>

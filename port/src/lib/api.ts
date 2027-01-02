@@ -32,10 +32,15 @@ const failures: Record<string, string> = {
   502: "Couldn’t deliver it just now. Try again in a moment."
 }
 
-export const sendMessage = async (body: Message & { token: string }) => {
+export const postMessage = async (body: Message & { token: string }) => {
   const res = await fetch(posterUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null)
-  if (!res) throw "Couldn’t reach the server. Check your connection and try again."
-  const data: { success?: boolean; message?: string; error?: { path?: string[] }[] } = await res.json().catch(() => ({}))
-  if (res.ok && data.success) return data.message || "Committed to my inbox. Thanks for saying it!"
-  throw failures[data.error?.[0]?.path?.[0] ?? ""] ?? failures[data.message ?? ""] ?? failures[res.status] ?? "Something went wrong on my side. Try again."
+  const data: { success?: boolean; message?: string; error?: { path?: string[] }[] } = (await res?.json().catch(() => null)) ?? {}
+  return { ...data, ok: !!res?.ok && !!data.success, status: res?.status ?? 0 }
+}
+
+export const sendMessage = async (body: Message & { token: string }) => {
+  const { ok, status, message, error } = await postMessage(body)
+  if (ok) return message || "Committed to my inbox. Thanks for saying it!"
+  if (!status) throw "Couldn’t reach the server. Check your connection and try again."
+  throw failures[error?.[0]?.path?.[0] ?? ""] ?? failures[message ?? ""] ?? failures[status] ?? "Something went wrong on my side. Try again."
 }
